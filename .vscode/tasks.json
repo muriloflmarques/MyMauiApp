@@ -1,0 +1,89 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Wait a few Seconds",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-Command",
+				"Start-Sleep -Seconds 10"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Start Android Emulator with SamsungS25",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File .vscode\\start-emulator-and-wait.ps1 -avd SamsungS25_API_34 -timeout 30",
+			"problemMatcher": {
+				"owner": "emulator",
+				"pattern": {
+					"regexp": "^(.+)$",
+					"message": 1
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": ".*",
+					"endsPattern": "EMULATOR_READY"
+				}
+			},
+			"isBackground": true
+		},
+		{
+			"label": "Clean MAUI Android App",
+			"type": "shell",
+			"command": "dotnet",
+			"args": [
+				"clean"
+			],
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Build Release MAUI Android App",
+			"type": "shell",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"-f",
+				"net10.0-android",
+				"-c",
+				"Release"
+			],
+			"dependsOn": [
+				"Start Android Emulator with SamsungS25",
+				"Clean MAUI Android App",
+				"Wait a few Seconds"
+			],
+			"problemMatcher": "$msCompile",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Deploy to Android Emulator",
+			"type": "shell",
+			"command": "adb",
+			"args": [
+				"install",
+				"bin/Release/net10.0-android/com.companyname.mymauiapp-Signed.apk"
+			],
+			"problemMatcher": [],
+			"dependsOn": [
+				"Build Release MAUI Android App",
+				"Wait a few Seconds"
+			],
+			"runOptions": {
+				"runOn": "default"
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			}
+		}
+	]
+}

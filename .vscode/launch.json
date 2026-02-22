@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run RELEASE MAUI Android SamsungS25",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Deploy to Android Emulator",
+      "program": "${workspaceFolder}/bin/Release/net10.0-android/MyMauiApp.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "console": "internalConsole"
+    }
+  ]
+}
