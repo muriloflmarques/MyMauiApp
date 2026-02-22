@@ -1,0 +1,80 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Rider
+.idea/
+
+## Mac
+._*
+.DS_Store
+
+## Android / MAUI
+*.apk
+*.apks
+*.aab
+*.keystore
+*.keystore.*
+android-keystore.jks
+
+## iOS
+*.mobileprovision
+*.plist
+
+## Windows
+*.appx
+*.appxbundle
+
+## User-specific files
+*.userprefs
+
+## VS Code
+.vscode/
+# Build results
+bin/
+obj/
+.vs/
+.vscode/settings.json
+.vscode/launch.json
+*.user
+*.suo
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# MAUI specific
+*.keystore
+*.p12
+*.pfx
+
+# User-specific files
+Properties/launchSettings.json
+
+# Test Results
+TestResults/
+*.trx
